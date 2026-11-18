@@ -1,5 +1,5 @@
+import Pagination from "./CartPagination/Pagination";
 import ImageChanger from "./ImageChanger";
-import Pagination from "./Pagination";
 import SearchInput from "./SearchInput";
 import TodoList from "./TodoList";
 import UseCallback from "./UseCallback";

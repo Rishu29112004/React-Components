@@ -1,51 +1,68 @@
+import { Trash } from "lucide-react";
 import React, { useState } from "react";
 
 const TodoList = () => {
   const [input, setInput] = useState("");
   const [data, setData] = useState([]);
-
-  const handleAdd = () => {
-    if (input === "") {
-      return;
-    }
+ 
+  const handleAdd = (e) => {
     const obj = {
       id: Date.now(),
       value: input,
-      completed: false
+      completed: false,
     };
+
     setData((prev) => [...prev, obj]);
     setInput("");
   };
-  
-  const handleCheck=(id)=>{
-       const update = data.map((item)=>
-        item.id === id? {...item, completed: !item.completed }:item
-    )
-    setData(update)
-  }
 
+  const isChecked = (id) => {
+    const update = data.map((item) =>
+      item.id === id ? { ...item, completed: !item.completed } : item,
+    );
+
+    setData(update);
+  };
+
+  const handleDelete = (id) => {
+  const update = data.filter((item) => item.id !== id);
+  setData(update);
+};
   return (
-    <div className="">
-      <div className=" flex gap-3">
+    <div>
+      <div className="flex items-center gap-3">
         <input
-          type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="border bg-gray-200 px-4 rounded-full py-1"
-          placeholder="write your text here..."
+          className="rounded-full bg-slate-200 px-4 py-2"
+          type="text"
+          placeholder="type here..."
         />
         <button
           onClick={handleAdd}
-          className="rounded-full bg-gray-200 text-black font-bold px-4 py-1"
+          className="rounded-full bg-slate-200 px-4 py-2"
         >
           Add
         </button>
       </div>
-      <div className="mt-5">
-        {data.map((value) => (
-          <div key={value} className="flex items-center gap-2">
-            <input checked={value.completed} onChange={()=>handleCheck(value.id)} className="cursor-pointer h-4 w-4" type="checkbox" />
-            <p className={`font-bold text-xl ${value.completed? "line-through text-gray-700" : "text-gray-800"}`}>{value.value}</p>
+      <div className="flex flex-col gap-2 mt-4">
+        {data.map((t) => (
+          <div
+            key={t.id}
+            className="rounded-md w-full flex justify-between gap-3 px-4 bg-slate-300"
+          >
+            <input
+              checked={t.completed}
+              onChange={() => isChecked(t.id)}
+              type="checkbox"
+              className="bg-red-400"
+            />
+            <span className={t.completed ? "line-through text-gray-500" : ""}>
+              {t.value}
+            </span>
+            <button onClick={() => handleDelete(t.id)}>
+              <Trash className="h-5 w-5" />
+            </button>
           </div>
         ))}
       </div>

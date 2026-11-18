@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Data = [
   {
@@ -32,61 +33,53 @@ export const Data = [
     name: "Electric Car",
   },
 ];
-
 const ImageChanger = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  useEffect(() => {
-    let result = setInterval(() => {
-      setCurrentIndex((prev) => (prev === Data.length - 1 ? 0 : prev + 1));
-    }, 1000);
+  const handleForward = () => {
+    setCurrentIndex((prev) => (prev == Data.length - 1 ? 0 : prev + 1));
+  };
 
-    return () => {
-      clearInterval(result);
-    };
-  }, []);
-
-  const handleLeft = () => {
+  const handleBackward = () => {
     setCurrentIndex((prev) => (prev === 0 ? Data.length - 1 : prev - 1));
   };
 
-  const handleRight = () => {
-    setCurrentIndex((prev) => (prev === Data.length - 1 ? 0 : prev + 1));
-  };
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev === Data.length - 1 ? 0 : prev + 1));
+    }, 2000);
 
-  const handleCircle = (index) =>{
-    setCurrentIndex(index)
-  }
-
+    return () => clearInterval(interval);
+  }, []);
   return (
-    <div className=" w-full ">
-      <img
-        src={Data[currentIndex].image}
-        className="w-[620px] rounded-md h-[420px]"
-        alt=""
-      />
-      <div className="flex items-center justify-center mt-5 gap-5">
-        <button
-          onClick={handleLeft}
-          className="px-4 py-1 font-bold rounded-full text-white bg-slate-600"
-        >
-          Left
-        </button>
-        <p className="text-blue-50 w-[150px] flex justify-center font-bold text-2xl">
-          {Data[currentIndex].name}
-        </p>
-        <button
-          onClick={handleRight}
-          className="px-4 py-1 font-bold rounded-full text-white bg-slate-600"
-        >
-          Right
-        </button>
+    <div className="w-full">
+      <div className="w-[620px] h-[420px] rounded-md overflow-hidden bg-slate-600">
+        <img
+          src={Data[currentIndex].image}
+          alt={Data[currentIndex].name}
+          className="w-full h-full object-cover"
+        />
       </div>
-
-      <div className="mt-5 flex items-center justify-center gap-3">
-        { Array.from({length: Data.length}).map((_, index) => (
-          <div onClick={()=>handleCircle(index)} key={index} className={`w-5 h-5 rounded-full ${currentIndex === index ? "bg-green-100" : "bg-gray-500"}`}></div>
-        ))}
+      <div className="mt-5 flex text-gray-700 justify-around cursor-pointer">
+        <ChevronLeft
+          onClick={handleBackward}
+          size={40}
+          className="hover:text-black"
+        />
+        <div className="flex items-center gap-3">
+          {Data.map((t, index) => (
+            <span
+              key={t.id}
+              onClick={()=>setCurrentIndex(index)}
+              className={`h-5 w-5 inline-block rounded-full cursor-pointer ${currentIndex == index ? "bg-black" : "bg-gray-700"}`}
+            ></span>
+          ))}
+        </div>
+        <ChevronRight
+          onClick={handleForward}
+          size={40}
+          className="hover:text-black"
+        />
       </div>
     </div>
   );
