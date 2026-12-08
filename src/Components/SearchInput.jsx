@@ -54,4 +54,3 @@ const SearchInput = () => {
 };
 
 export default SearchInput;
-sfafawgaqeg
