@@ -16,7 +16,7 @@ const SearchInput = () => {
       console.log("Failed to fetch data", error);
     }
   };
-
+//ugliyfuy
   useEffect(() => {
     if (search.trim() === "") {
       setData([]);
